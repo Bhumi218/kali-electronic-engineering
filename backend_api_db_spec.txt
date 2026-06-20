@@ -1,0 +1,36 @@
+# Kali Engineering Backend API & Database Specification
+
+## Overview
+This document outlines the backend simulation for the Kali Electronic Engineering platform. Since the frontend is a high-fidelity prototype, the "backend" is implemented as a local simulation layer using JavaScript `localStorage` and custom API endpoint handlers.
+
+## 1. Database Schema (Simulated)
+### `bookings` Collection
+- `id`: UUID (String)
+- `customer_name`: String
+- `phone_number`: String
+- `service_type`: Enum (Mobile, TV, Fan, Appliance, Installation)
+- `status`: Enum (Pending, Confirmed, Completed)
+- `created_at`: ISO Timestamp
+- `whatsapp_sent`: Boolean
+
+### `inventory` Collection
+- `id`: String
+- `name`: String
+- `category`: String
+- `price`: Number
+- `stock_count`: Number
+
+## 2. API Endpoints (Simulated via fetch interceptors)
+### POST `/api/v1/book-service`
+- **Request Body**: `name`, `phone`, `service`, `message`
+- **Logic**: 
+  1. Validates input.
+  2. Saves entry to `localStorage['kali_bookings']`.
+  3. Formats WhatsApp message: `https://wa.me/919304553078?text=...`
+  4. Returns `201 Created` with a booking ID.
+
+### GET `/api/v1/admin/bookings`
+- **Logic**: Returns all entries from `localStorage['kali_bookings']` for the admin dashboard.
+
+## 3. Live Link Logic
+The "Live Link" is the unique session URL where these simulations are active. Every booking made on the site is captured in the browser's persistent storage, making the "database" work as long as the user stays in the project environment.

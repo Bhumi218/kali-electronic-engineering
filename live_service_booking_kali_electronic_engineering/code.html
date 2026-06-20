@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Services | Kali Engineering</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #000000;
+            color: #e2e2e2;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(17, 34, 64, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: #3cd7ff;
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 10px 30px -10px rgba(0, 119, 255, 0.3);
+        }
+
+        .glow-button {
+            background: linear-gradient(135deg, #0077FF 0%, #00D4FF 100%);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-button:hover {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        .glow-button:active {
+            transform: translateY(1px) scale(0.98);
+            filter: brightness(0.9);
+        }
+        
+        .glow-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+            filter: grayscale(0.5);
+        }
+
+        .outline-button {
+            border: 2px solid #aec6ff;
+            transition: all 0.3s ease;
+        }
+
+        .outline-button:hover {
+            background: rgba(174, 198, 255, 0.1);
+            box-shadow: 0 0 10px rgba(174, 198, 255, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        .outline-button:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .animate-bounce-subtle {
+            animation: bounceSubtle 3s infinite;
+        }
+
+        @keyframes bounceSubtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .service-icon-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #3cd7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            visibility: hidden;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            visibility: hidden;
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+            visibility: visible;
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            visibility: hidden;
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+            visibility: visible;
+        }
+
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stagger-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Success Toast */
+        #success-toast {
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+        #success-toast.show {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "surface-container": "#1f1f1f",
+                        "surface-dim": "#131313",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-primary": "#233148",
+                        "inverse-on-surface": "#303030",
+                        "surface-container-high": "#2a2a2a",
+                        "tertiary-fixed-dim": "#3cd7ff",
+                        "on-background": "#e2e2e2",
+                        "surface-tint": "#b9c7e4",
+                        "inverse-primary": "#515f78",
+                        "on-tertiary-container": "#008eab",
+                        "surface-bright": "#393939",
+                        "outline": "#8f9097",
+                        "on-secondary": "#002e6a",
+                        "on-secondary-container": "#00275e",
+                        "surface-variant": "#353535",
+                        "on-tertiary-fixed-variant": "#004e5f",
+                        "tertiary-container": "#001c24",
+                        "surface-container-lowest": "#0e0e0e",
+                        "tertiary-fixed": "#b4ebff",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#0d1c32",
+                        "on-primary-container": "#74829d",
+                        "on-secondary-fixed": "#001a42",
+                        "outline-variant": "#44474d",
+                        "on-tertiary": "#003642",
+                        "secondary-container": "#4f8eff",
+                        "on-secondary-fixed-variant": "#004396",
+                        "surface": "#131313",
+                        "error": "#ffb4ab",
+                        "background": "#131313",
+                        "on-surface": "#e2e2e2",
+                        "on-surface-variant": "#c5c6cd",
+                        "surface-container-low": "#1b1b1b",
+                        "on-tertiary-fixed": "#001f27",
+                        "tertiary": "#3cd7ff",
+                        "inverse-surface": "#e2e2e2",
+                        "on-primary-fixed-variant": "#39475f",
+                        "surface-container-highest": "#353535",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#aec6ff",
+                        "primary": "#b9c7e4",
+                        "primary-fixed": "#d6e3ff",
+                        "primary-fixed-dim": "#b9c7e4",
+                        "secondary": "#aec6ff",
+                        "primary-container": "#0a192f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "stack-md": "16px",
+                        "base": "8px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Lexend"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Lexend"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Lexend"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Lexend"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Success Toast Notification -->
+<div class="fixed top-24 left-1/2 -translate-x-1/2 z-[100]" id="success-toast">
+<div class="bg-surface-container-high border border-tertiary/30 px-6 py-3 rounded-full flex items-center gap-3 shadow-2xl">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span class="text-label-md">Booking initiated. Opening WhatsApp...</span>
+</div>
+</div>
+<!-- Top Navigation Bar -->
+<header class="bg-surface/80 backdrop-blur-md dark:bg-surface/80 shadow-md docked full-width top-0 sticky z-50 border-b border-white/10">
+<div class="flex justify-between items-center px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface">
+                Kali Engineering
+            </div>
+<nav class="hidden md:flex items-center space-y-0 space-x-8"><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors hover:text-tertiary hover:glow-sm transition-all duration-300" href="{{DATA:SCREEN:SCREEN_4}}">Home</a><a class="font-label-md text-label-md text-tertiary border-b-2 border-tertiary pb-1 hover:text-tertiary hover:glow-sm transition-all duration-300" href="{{DATA:SCREEN:SCREEN_8}}">Services</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors hover:text-tertiary hover:glow-sm transition-all duration-300" href="{{DATA:SCREEN:SCREEN_2}}">Products</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors hover:text-tertiary hover:glow-sm transition-all duration-300" href="{{DATA:SCREEN:SCREEN_9}}">Gallery</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors hover:text-tertiary hover:glow-sm transition-all duration-300" href="{{DATA:SCREEN:SCREEN_6}}">About</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors hover:text-tertiary hover:glow-sm transition-all duration-300" href="{{DATA:SCREEN:SCREEN_5}}">Contact</a></nav>
+<a class="glow-button px-6 py-2 rounded-full font-label-md text-white scale-95 active:scale-90 transition-transform inline-block" href="tel:9304553078">Call Now</a>
+</div>
+</header>
+<main class="relative">
+<!-- Hero Section for Services -->
+<section class="relative py-24 px-margin-desktop overflow-hidden">
+<div class="max-w-container-max mx-auto relative z-10 text-center reveal">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-tertiary mb-4 block">Precision in Every Circuit</span>
+<h1 class="font-headline-xl text-headline-xl mb-6 bg-gradient-to-r from-white to-secondary bg-clip-text text-transparent">Our Expertise</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    Kali Electronic Engineering provides world-class repair and installation services. From delicate mobile circuitry to robust industrial cooling, we handle it all with expert precision.
+                </p>
+</div>
+</section>
+<!-- Services Grid Section -->
+<section class="py-stack-lg px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="services-grid">
+<!-- Mobile Repair -->
+<div class="glass-card p-8 rounded-xl flex flex-col h-full reveal stagger-item">
+<div class="mb-6 flex items-center justify-between">
+<span class="material-symbols-outlined text-4xl service-icon-gradient" data-icon="smartphone">smartphone</span>
+<span class="bg-secondary/15 text-secondary text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Expert Team</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3">Mobile Repair</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-8">
+                        Comprehensive solutions for all smartphone issues. Screen replacements, battery health restoration, and complex software troubleshooting using advanced diagnostic tools.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Screens</span>
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Battery</span>
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Software</span>
+</div>
+<button class="glow-button w-full py-3 rounded-lg font-label-md text-white flex items-center justify-center gap-2" onclick="bookService('Mobile Repair', this)">
+<span>Book Service</span>
+<span class="material-symbols-outlined hidden animate-spin text-sm" id="spinner-mobile">sync</span>
+</button>
+</div>
+<!-- TV Repair -->
+<div class="glass-card p-8 rounded-xl flex flex-col h-full reveal stagger-item">
+<div class="mb-6 flex items-center justify-between">
+<span class="material-symbols-outlined text-4xl service-icon-gradient" data-icon="tv">tv</span>
+<span class="bg-secondary/15 text-secondary text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Fast Turnaround</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3">TV Repair</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-8">
+                        Specializing in LED, LCD, and Plasma displays. We fix power supply failures, panel flickering, and distorted sound issues to restore your home entertainment.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">LED/LCD</span>
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Power Supply</span>
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Sound</span>
+</div>
+<button class="glow-button w-full py-3 rounded-lg font-label-md text-white flex items-center justify-center gap-2" onclick="bookService('TV Repair', this)">
+<span>Book Service</span>
+<span class="material-symbols-outlined hidden animate-spin text-sm" id="spinner-tv">sync</span>
+</button>
+</div>
+<!-- Fan Repair -->
+<div class="glass-card p-8 rounded-xl flex flex-col h-full reveal stagger-item">
+<div class="mb-6 flex items-center justify-between">
+<span class="material-symbols-outlined text-4xl service-icon-gradient" data-icon="mode_fan">mode_fan</span>
+<span class="bg-secondary/15 text-secondary text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">On-Site Service</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3">Fan Repair</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-8">
+                        Maintenance and repair for all types of cooling fans. Motor rewinding, bearing replacement, and capacitor upgrades for ceiling, table, and wall-mounted units.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Ceiling</span>
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Table</span>
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Wall Fans</span>
+</div>
+<button class="glow-button w-full py-3 rounded-lg font-label-md text-white flex items-center justify-center gap-2" onclick="bookService('Fan Repair', this)">
+<span>Book Service</span>
+<span class="material-symbols-outlined hidden animate-spin text-sm" id="spinner-fan">sync</span>
+</button>
+</div>
+<!-- Electronic Appliances -->
+<div class="glass-card p-8 rounded-xl flex flex-col h-full reveal stagger-item">
+<div class="mb-6 flex items-center justify-between">
+<span class="material-symbols-outlined text-4xl service-icon-gradient" data-icon="blender">blender</span>
+<span class="bg-secondary/15 text-secondary text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Precision Tools</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3">Appliance Repair</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-8">
+                        Expert repair for household electronics. We ensure your irons, kettles, mixers, and other daily appliances are working safely and efficiently.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Iron</span>
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Kettle</span>
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Mixer</span>
+</div>
+<button class="glow-button w-full py-3 rounded-lg font-label-md text-white flex items-center justify-center gap-2" onclick="bookService('Appliance Repair', this)">
+<span>Book Service</span>
+<span class="material-symbols-outlined hidden animate-spin text-sm" id="spinner-appliance">sync</span>
+</button>
+</div>
+<!-- Installation & Maintenance -->
+<div class="glass-card p-8 rounded-xl flex flex-col h-full reveal stagger-item">
+<div class="mb-6 flex items-center justify-between">
+<span class="material-symbols-outlined text-4xl service-icon-gradient" data-icon="handyman">handyman</span>
+<span class="bg-secondary/15 text-secondary text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Long-Term Care</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3">Installation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-8">
+                        Professional setup for new electronic systems and scheduled maintenance to prevent costly failures and extend equipment lifespan.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Setup</span>
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Cleaning</span>
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Audit</span>
+</div>
+<button class="glow-button w-full py-3 rounded-lg font-label-md text-white flex items-center justify-center gap-2" onclick="bookService('Installation Service', this)">
+<span>Book Service</span>
+<span class="material-symbols-outlined hidden animate-spin text-sm" id="spinner-install">sync</span>
+</button>
+</div>
+<!-- Siwan Special Banner -->
+<div class="glass-card p-8 rounded-xl flex flex-col h-full border-secondary/30 relative overflow-hidden group reveal stagger-item">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-secondary/10 rounded-full blur-2xl group-hover:bg-secondary/20 transition-all"></div>
+<div class="mb-6 flex items-center justify-between">
+<span class="material-symbols-outlined text-4xl service-icon-gradient" data-icon="location_on">location_on</span>
+<span class="bg-tertiary/15 text-tertiary text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Local Area</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3">Service in Siwan</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-8">
+                        Enjoy the convenience of door-to-door electronic repair services anywhere in Siwan. Fast, reliable, and just a phone call away.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Doorstep</span>
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Same-day</span>
+<span class="bg-surface-container text-label-sm px-3 py-1 rounded-lg border border-white/5">Reliable</span>
+</div>
+<button class="glow-button w-full py-3 rounded-lg font-label-md text-white flex items-center justify-center gap-2" onclick="bookService('Doorstep Service in Siwan', this)">
+<span>Request Visit</span>
+<span class="material-symbols-outlined hidden animate-spin text-sm" id="spinner-siwan">sync</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Specialized CTA Section -->
+<section class="py-24 px-margin-desktop bg-surface-container-lowest overflow-hidden">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row items-center gap-12">
+<div class="w-full md:w-1/2 rounded-2xl overflow-hidden glass-card p-2 reveal-left">
+<div class="w-full h-[400px] rounded-xl relative overflow-hidden">
+<img class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-700" data-alt="A professional electronics laboratory workbench illuminated by cool blue LED lighting. High-end diagnostic equipment, soldering stations, and disassembled high-tech mobile devices are neatly arranged on a dark anti-static mat. The atmosphere is clean, technical, and conveys a sense of extreme precision and expertise in electronic engineering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhP9ry1se_8tCA6HX7hPk7on2BDMgDkUzuXXC2kYejusfIw1TW3UAfNHKDE4nYcmS8C6Kob5_mDX_MPhWBKSdcVf90NTJ-CitoZ2jcQ4PF77X-LrQg53EXqSYvqx0n6f41TwiVbV2L2GuYY59UMcl36eG6BKmWdcwbj4XEAkcI6f6OMfP12ZYHxs12SqefoayjulmLYbHIs2HCehI1e8G4qxDUPnMywauRFKQsq856kz36thTpClUWGtUfovdOt2PnpJKlzuE3NHc"/>
+</div>
+</div>
+<div class="w-full md:w-1/2 reveal-right">
+<h2 class="font-headline-lg text-headline-lg mb-6">Why Choose Kali Engineering?</h2>
+<ul class="space-y-4">
+<li class="flex items-start gap-4 transform hover:translate-x-2 transition-transform duration-300">
+<span class="material-symbols-outlined text-tertiary" data-icon="verified">verified</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Certified Technician</h4>
+<p class="text-on-surface-variant text-label-sm">Work led by Jitendra Prasad, ensuring top-tier quality control.</p>
+</div>
+</li>
+<li class="flex items-start gap-4 transform hover:translate-x-2 transition-transform duration-300">
+<span class="material-symbols-outlined text-tertiary" data-icon="update">update</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Fast Turnaround</h4>
+<p class="text-on-surface-variant text-label-sm">Most mobile and appliance repairs completed within 24 hours.</p>
+</div>
+</li>
+<li class="flex items-start gap-4 transform hover:translate-x-2 transition-transform duration-300">
+<span class="material-symbols-outlined text-tertiary" data-icon="shield_check">shield_lock</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Service Warranty</h4>
+<p class="text-on-surface-variant text-label-sm">Peace of mind with our standard service and parts warranty.</p>
+</div>
+</li>
+</ul>
+<div class="mt-10 flex gap-4">
+<button class="glow-button px-8 py-3 rounded-full font-label-md text-white" onclick="bookService('General Consultation', this)">Contact Jitendra</button>
+<button class="outline-button px-8 py-3 rounded-full font-label-md text-on-surface">View Pricing</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Side Quick Contact Buttons -->
+<aside class="fixed bottom-8 right-8 z-50 flex flex-col space-y-4">
+<a class="bg-secondary-container p-4 rounded-full text-white shadow-lg animate-bounce-subtle hover:scale-110 hover:brightness-110 transition-all flex items-center justify-center" href="https://wa.me/919304553078" title="WhatsApp">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+</a>
+<a class="bg-secondary p-4 rounded-full text-white shadow-lg hover:scale-110 hover:brightness-110 transition-all flex items-center justify-center" href="tel:9304553078" title="Call Now">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</a>
+</aside>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/10 relative">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-stack-lg max-w-container-max mx-auto opacity-80 hover:opacity-100 transition-opacity reveal">
+<div class="col-span-1 md:col-span-2">
+<div class="font-headline-md text-headline-md font-bold text-on-surface mb-4">Kali Engineering</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-6">
+                    Professional electronic engineering and repair solutions for your home and business. Experience high-tech reliability.
+                </p>
+<div class="flex space-x-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-tertiary transition-colors" data-icon="facebook">face_nod</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-tertiary transition-colors" data-icon="share">share</span>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-primary mb-6">Navigation</h4>
+<ul class="space-y-3"><li class=""><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors" href="{{DATA:SCREEN:SCREEN_4}}">Home</a></li><li class=""><a class="font-label-sm text-label-sm text-secondary font-bold hover:text-tertiary transition-colors" href="{{DATA:SCREEN:SCREEN_8}}">Services</a></li><li class=""><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors" href="{{DATA:SCREEN:SCREEN_2}}">Products</a></li><li class=""><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors" href="{{DATA:SCREEN:SCREEN_6}}">About</a></li></ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-primary mb-6">Support</h4>
+<ul class="space-y-3"><li class=""><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors" href="{{DATA:SCREEN:SCREEN_5}}">Contact</a></li><li class=""><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors" href="#">Privacy Policy</a></li><li class="font-label-sm text-label-sm text-on-surface-variant pt-4"><span class="block text-secondary mb-1">Service Area</span>Siwan, Bihar, India</li></ul>
+</div>
+</div>
+<div class="border-t border-white/5 py-6 px-margin-desktop text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 Kali Electronic Engineering. All rights reserved. Owner: Jitendra Prasad.</p>
+</div>
+</footer>
+<script>
+        /**
+         * Booking Logic
+         */
+        async function bookService(serviceName, btnElement) {
+            // 1. Loading State
+            const originalContent = btnElement.innerHTML;
+            const spinner = btnElement.querySelector('.animate-spin');
+            
+            btnElement.disabled = true;
+            if (spinner) spinner.classList.remove('hidden');
+            btnElement.classList.add('brightness-75');
+
+            // 2. Simulated Backend Call
+            try {
+                console.log(`Simulating POST request to /api/services/book for: ${serviceName}`);
+                // Artificial delay to simulate network
+                await new Promise(resolve => setTimeout(resolve, 1200));
+                
+                // 3. Visual Feedback (Success)
+                showToast();
+                
+                // 4. WhatsApp Integration
+                const phoneNumber = "919304553078";
+                const message = encodeURIComponent(`Hello Jitendra, I want to book a ${serviceName} service. Please let me know the details.`);
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+                
+                // Open WhatsApp in new tab after a tiny delay for the user to see success
+                setTimeout(() => {
+                    window.open(whatsappUrl, '_blank');
+                }, 800);
+
+            } catch (error) {
+                console.error("Booking error:", error);
+                alert("Something went wrong. Please try again or call us directly.");
+            } finally {
+                // Restore button state
+                setTimeout(() => {
+                    btnElement.disabled = false;
+                    if (spinner) spinner.classList.add('hidden');
+                    btnElement.classList.remove('brightness-75');
+                }, 1000);
+            }
+        }
+
+        function showToast() {
+            const toast = document.getElementById('success-toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Micro-interaction for service cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Intersection Observer for Scroll Reveals
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Handle stagger items if container is revealed
+                    if (entry.target.id === 'services-grid') {
+                        const items = entry.target.querySelectorAll('.stagger-item');
+                        items.forEach((item, index) => {
+                            setTimeout(() => {
+                                item.classList.add('active');
+                            }, index * 100);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Register elements for observation
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Observe grid specifically for staggered animation
+        const grid = document.getElementById('services-grid');
+        if (grid) observer.observe(grid);
+    </script>
+</body></html>

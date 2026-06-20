@@ -1,0 +1,386 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Products | Kali Electronic Engineering</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        :root {
+            --glass-bg: rgba(17, 34, 64, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        body {
+            background-color: #000000;
+            color: #e2e2e2;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: #3cd7ff;
+            box-shadow: 0 0 20px rgba(60, 215, 255, 0.15);
+            transform: translateY(-4px);
+        }
+        .gradient-button {
+            background: linear-gradient(135deg, #0077FF 0%, #00D4FF 100%);
+            transition: all 0.3s ease;
+        }
+        .gradient-button:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+        }
+        .glow-text {
+            text-shadow: 0 0 10px rgba(60, 215, 255, 0.5);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0a192f;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #4f8eff;
+            border-radius: 10px;
+        }
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-bounce-subtle {
+            animation: bounce-subtle 3s infinite ease-in-out;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "surface-container": "#1f1f1f",
+                        "surface-dim": "#131313",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-primary": "#233148",
+                        "inverse-on-surface": "#303030",
+                        "surface-container-high": "#2a2a2a",
+                        "tertiary-fixed-dim": "#3cd7ff",
+                        "on-background": "#e2e2e2",
+                        "surface-tint": "#b9c7e4",
+                        "inverse-primary": "#515f78",
+                        "on-tertiary-container": "#008eab",
+                        "surface-bright": "#393939",
+                        "outline": "#8f9097",
+                        "on-secondary": "#002e6a",
+                        "on-secondary-container": "#00275e",
+                        "surface-variant": "#353535",
+                        "on-tertiary-fixed-variant": "#004e5f",
+                        "tertiary-container": "#001c24",
+                        "surface-container-lowest": "#0e0e0e",
+                        "tertiary-fixed": "#b4ebff",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#0d1c32",
+                        "on-primary-container": "#74829d",
+                        "on-secondary-fixed": "#001a42",
+                        "outline-variant": "#44474d",
+                        "on-tertiary": "#003642",
+                        "secondary-container": "#4f8eff",
+                        "on-secondary-fixed-variant": "#004396",
+                        "surface": "#131313",
+                        "error": "#ffb4ab",
+                        "background": "#131313",
+                        "on-surface": "#e2e2e2",
+                        "on-surface-variant": "#c5c6cd",
+                        "surface-container-low": "#1b1b1b",
+                        "on-tertiary-fixed": "#001f27",
+                        "tertiary": "#3cd7ff",
+                        "inverse-surface": "#e2e2e2",
+                        "on-primary-fixed-variant": "#39475f",
+                        "surface-container-highest": "#353535",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#aec6ff",
+                        "primary": "#b9c7e4",
+                        "primary-fixed": "#d6e3ff",
+                        "primary-fixed-dim": "#b9c7e4",
+                        "secondary": "#aec6ff",
+                        "primary-container": "#0a192f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "stack-md": "16px",
+                        "base": "8px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Lexend"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Lexend"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Lexend"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Lexend"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="custom-scrollbar overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface/80 backdrop-blur-md dark:bg-surface/80 docked full-width top-0 sticky shadow-md z-50 border-b border-white/10">
+<nav class="flex justify-between items-center px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface">
+                Kali Engineering
+            </div>
+<div class="hidden md:flex items-center gap-stack-lg"><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors hover:text-tertiary hover:glow-sm transition-all duration-300" href="{{DATA:SCREEN:SCREEN_4}}">Home</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors hover:text-tertiary hover:glow-sm transition-all duration-300" href="{{DATA:SCREEN:SCREEN_8}}">Services</a><a class="font-label-md text-label-md text-tertiary border-b-2 border-tertiary pb-1" href="{{DATA:SCREEN:SCREEN_2}}">Products</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors hover:text-tertiary hover:glow-sm transition-all duration-300" href="{{DATA:SCREEN:SCREEN_9}}">Gallery</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors hover:text-tertiary hover:glow-sm transition-all duration-300" href="{{DATA:SCREEN:SCREEN_6}}">About</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors hover:text-tertiary hover:glow-sm transition-all duration-300" href="{{DATA:SCREEN:SCREEN_5}}">Contact</a></div>
+<div class="flex items-center gap-4">
+<button class="bg-primary-container text-secondary p-2 rounded-full scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">search</span>
+</button>
+<a href="tel:9304553078" class="gradient-button text-white px-6 py-2 rounded-full font-label-md text-label-md scale-95 active:scale-90 transition-transform inline-block">Call Now</a>
+</div>
+</nav>
+</header>
+<main class="min-h-screen relative overflow-hidden">
+<!-- Animated Background Decor -->
+
+<!-- Hero Section -->
+<section class="relative pt-20 pb-12 px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-stack-lg">
+<div class="max-w-2xl">
+<span class="text-tertiary font-label-md text-label-md tracking-widest uppercase mb-2 block">Premium Electronics Inventory</span>
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-4">Precision-Engineered <br><span class="text-tertiary glow-text">Hardware Solutions</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Browse our curated collection of high-performance mobile accessories, audio gear, and professional electrical components.</p>
+</div>
+</div>
+</section>
+<!-- Search & Filter Bar -->
+<section class="sticky top-[72px] z-40 bg-black/40 backdrop-blur-md py-6 mb-12 border-y border-white/5">
+<div class="px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row gap-gutter items-center">
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-primary-container border-none rounded-xl py-3 pl-12 pr-4 text-on-surface focus:ring-2 focus:ring-tertiary transition-all" placeholder="Search products..." type="text">
+</div>
+<div class="flex flex-wrap gap-stack-sm w-full md:w-auto">
+<button class="px-6 py-2 rounded-full bg-tertiary text-on-tertiary font-label-md text-label-md transition-all">All</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:text-tertiary font-label-md text-label-md transition-all">Mobile</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:text-tertiary font-label-md text-label-md transition-all">Audio</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:text-tertiary font-label-md text-label-md transition-all">Lighting</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:text-tertiary font-label-md text-label-md transition-all">Electrical</button>
+</div>
+</div>
+</section>
+<!-- Product Grid -->
+<section class="px-margin-desktop max-w-container-max mx-auto pb-stack-lg">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+<!-- Category: Mobile Accessories -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio product shot of premium mobile charging cables and a high-capacity power bank. The items are arranged symmetrically on a dark reflective surface with cool cyan accent lighting and deep blue shadows. The style is ultra-modern and corporate, emphasizing high-tech durability and clean design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkVS_avgVdxKI-5_zlQCHXECPWk2QpzT1CkTQ_JMpD0b5HC-QH6fm-8ItpyDm8rzSJ0mx4xUpq_bwydwcha-y4aArQE0qHrt9MbDnCG9irbDU4EzU31_GC5qTQ9UX9w75-dG3jTAeSs21xWcYVGfTzyLThujHCjmfyCFdleQOHvMz4bp3eEqa3hAZ3HSK8YwQf5tGqprczCbj-a_wX3OB1n5Lz9zDNFlWj8nkyusyJ6cCiLsvQXxKlS6sxr-PfiRT4HGWz0cEHxcU">
+<div class="absolute top-4 left-4 bg-secondary/20 backdrop-blur-md text-secondary px-3 py-1 rounded-full text-label-sm font-label-sm">Mobile</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Chargers &amp; Cables</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">High-speed data transfer cables and fast-charging adapters designed for durability and peak performance.</p>
+<button class="w-full gradient-button text-white font-label-md text-label-md py-3 rounded-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                            Enquiry via WhatsApp
+                        </button>
+</div>
+</div>
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A sleek, high-tech power bank with a digital LED display showing battery percentage. The device is placed in a futuristic setting with glowing blue circuit patterns in the background and soft light-mode highlights on the metallic casing. Premium product photography style, high-contrast and sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtPww5jANZE7vqyM4q7Nguab-MDtfPnVDm9Zxx-BFvcTApFncGo09btNz-wjtMDox6lauMrMQ0-c427g7wUWVa4KYTRPCw7IQCYeDC_hUE0FJTHTdVqHoErFtf2PIf9NR_4CMOa2fiLcLvJPtpD5npiN1JP5N-PJwrPgryCuWbB3F-MvbBZrrG7N4XgNFQ5r8T1du75gVliOJaXGh5O6tZXO6LKyFC19hHfsLrFbmHROtsYFEJFqJp13SIwRMNA8-mp7L8tbE-bJk">
+<div class="absolute top-4 left-4 bg-secondary/20 backdrop-blur-md text-secondary px-3 py-1 rounded-full text-label-sm font-label-sm">Mobile</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Powerbanks</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">Compact and high-capacity portable chargers with multi-device support and advanced safety circuitry.</p>
+<button class="w-full gradient-button text-white font-label-md text-label-md py-3 rounded-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                            Enquiry via WhatsApp
+                        </button>
+</div>
+</div>
+<!-- Category: Audio -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Minimalist wireless earbuds in a matte black charging case. The product is illuminated by a sharp side light creating dramatic highlights on the ergonomic curves. The background is a deep navy gradient with subtle bokeh effect. Professional electronics advertising photography with a focus on premium audio engineering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbUkbHluYefh5lsqDqR3J2CqQi3IfvDJ_l2eeCR5_LE-x2QDl9eL_LfHXP_t52OJcc1GlnTdH_Zd6fsQNd3Ru2C2d5z-Yq1TUHidBtdrAlgHRoMAjqfeLBiQoZfMD4e99Zs8Zir-O_6T6002tIxXIvqhM8_T9h_R5cAqzxJnoTKMODVGj__fc7H9n4XM2BTRmSL9liNH8IRIcpec8uxyNb3pxlM6OlU1UMgx-Vd36cAab2Gy6_TZ3Ve72gfXy3vfyS3hZi0kkvSGU">
+<div class="absolute top-4 left-4 bg-tertiary/20 backdrop-blur-md text-tertiary px-3 py-1 rounded-full text-label-sm font-label-sm">Audio</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Earphones &amp; Earbuds</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">Crystal clear audio fidelity and ergonomic design for long-lasting comfort and superior noise isolation.</p>
+<button class="w-full gradient-button text-white font-label-md text-label-md py-3 rounded-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                            Enquiry via WhatsApp
+                        </button>
+</div>
+</div>
+<!-- Category: Electrical -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="High-performance industrial exhaust fan and a modern table fan displayed in a clean, clinical setting. The fans feature metallic finishes and precise engineering details. Lighting is cool white with electric blue reflections, emphasizing the mechanical reliability and modern aesthetic of Kali Engineering products." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKCJbCK5dTxXb59aUJOOk0p-2m9FdeGrUQQjm0p24jK46e7BAfjWh842zY9Q8rvtsLugtk0uGfY3j54qq-S6MF-n_FkqPiBiGnwuU3hth3EAt3lcpVzvGWk_TpkehbhcgIN92e8vv_h8GP6VdkbxgCkb4q8MT_MgTeqwIvNZHoAxN7j2hJV_4dpefadHeslKl2s19emp_r-Ke-HHq2Flcl0laBFM-BUV5M2-cli3peo8yeQ7WZDKwzJKfUmNJww3JsjlnhVCRC4Gg">
+<div class="absolute top-4 left-4 bg-primary/20 backdrop-blur-md text-primary px-3 py-1 rounded-full text-label-sm font-label-sm">Electrical</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Fans (Exhaust/Table)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">High-efficiency cooling solutions for residential and industrial use with whisper-quiet motor technology.</p>
+<button class="w-full gradient-button text-white font-label-md text-label-md py-3 rounded-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                            Enquiry via WhatsApp
+                        </button>
+</div>
+</div>
+<!-- Category: Lighting -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A collection of energy-efficient LED bulbs and professional electrical wiring components arranged artistically. The bulbs are glowing softly with a cool cyan light. The wiring shows copper details against a dark navy background. High-tech corporate photography style, emphasizing safety and energy efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzNswEbcvuxEFWKLQXym7gUBj0RTms-GFXhM917vIMaKq3wUv5Mhfc4lcSMTXZR-iQ8SnDpsZTd3C8fysmz0OXkJctbSoCuQ4ywL8l5CK36DG4zGb6C2qSFvGiMbe_R6B0avPJqKeE41qAa_-fKi1e8PsVDgj4OGv6M5_PMDtLbyxg6ohH7nA1fku3E_ePuGpRQccHJiihmjN_xvi1zTuPDFmJLHdd9NY_xIBRMqZ8rjPfahgXEbgmSJOgWMdP-xQGSe37E9IEWvo">
+<div class="absolute top-4 left-4 bg-tertiary-fixed-dim/20 backdrop-blur-md text-tertiary-fixed-dim px-3 py-1 rounded-full text-label-sm font-label-sm">Lighting</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">LED Bulbs &amp; Wiring</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">Long-life LED solutions and heavy-duty wiring components for modern electrical installations.</p>
+<button class="w-full gradient-button text-white font-label-md text-label-md py-3 rounded-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                            Enquiry via WhatsApp
+                        </button>
+</div>
+</div>
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high-intensity rechargeable LED torch light projecting a powerful beam into a dark, foggy environment. The light beam illuminates particles in the air, creating a dramatic sense of depth. The torch has a rugged, professional build with metallic accents. Dark mode aesthetic with high-contrast cyan lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5AvGFushWElLRzMpSO2DODiNN0tMaih9wYbqT8KJsn7mnnor_3bKVg7PVItnYZ67D3HsP1yMmDjIXTJ1eASHCah58cMyHTpntOsykbIIrqw-tBaYzDMk8lSPUemV0Tsve9NnleplRB6rDzJmpeSnQL1a1A8woD0TvWEL6Ckb4cEE-ip7Cd76PF5KpZB72f2AspOhXjarKdET9in4u8ZUCjf0HUsgYBOY_g8fIqOEFzdYRx2Jbs1X8XbZucgWz4-EZYhZqO-zCSPM">
+<div class="absolute top-4 left-4 bg-tertiary-fixed-dim/20 backdrop-blur-md text-tertiary-fixed-dim px-3 py-1 rounded-full text-label-sm font-label-sm">Lighting</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Torch Lights</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">Rugged, waterproof LED torches with long-range beam capacity and multiple rechargeable modes.</p>
+<button class="w-full gradient-button text-white font-label-md text-label-md py-3 rounded-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                            Enquiry via WhatsApp
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter CTA -->
+<section class="py-20 px-margin-desktop">
+<div class="max-w-4xl mx-auto glass-card rounded-3xl p-12 text-center border-tertiary/20">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Stay Powered Up</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 max-w-lg mx-auto">Get notified about new arrivals, engineering services, and exclusive hardware deals directly from Jitendra Prasad.</p>
+<form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+<input class="flex-grow bg-surface-container border-white/10 rounded-xl px-6 py-3 text-on-surface focus:ring-2 focus:ring-tertiary transition-all" placeholder="Your email address" type="email">
+<button class="gradient-button px-8 py-3 rounded-xl font-label-md text-label-md text-white whitespace-nowrap">Subscribe</button>
+</form>
+</div>
+</section>
+</main>
+<!-- SideNavBar (Floating Quick Contact) -->
+<div class="fixed bottom-8 right-8 z-50 flex flex-col space-y-4">
+<a class="bg-secondary p-4 rounded-full text-white shadow-lg hover:scale-110 hover:brightness-110 transition-all animate-bounce-subtle flex items-center gap-2" href="tel:9304553078">
+<span class="material-symbols-outlined">call</span>
+</a>
+<a class="bg-secondary-container p-4 rounded-full text-white shadow-lg hover:scale-110 hover:brightness-110 transition-all flex items-center gap-2" href="https://wa.me/919304553078">
+<span class="material-symbols-outlined">chat</span>
+</a>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest full-width relative border-t border-white/10 flat no shadows">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-stack-lg max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-headline-md text-headline-md font-bold text-on-surface mb-4">Kali Engineering</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Your trusted partner for professional electronic solutions and premium hardware components since 2024.</p>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-4 uppercase tracking-wider">Quick Links</h4>
+<ul class="space-y-2"><li class=""><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors opacity-80 hover:opacity-100" href="{{DATA:SCREEN:SCREEN_4}}">Home</a></li><li class=""><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors opacity-80 hover:opacity-100" href="{{DATA:SCREEN:SCREEN_8}}">Services</a></li><li class=""><a class="font-label-sm text-label-sm text-secondary font-bold hover:text-tertiary transition-colors opacity-80 hover:opacity-100" href="{{DATA:SCREEN:SCREEN_2}}">Products</a></li><li class=""><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors opacity-80 hover:opacity-100" href="{{DATA:SCREEN:SCREEN_6}}">About Us</a></li></ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-4 uppercase tracking-wider">Products</h4>
+<ul class="space-y-2">
+<li class=""><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors opacity-80 hover:opacity-100" href="#">Mobile Accessories</a></li>
+<li class=""><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors opacity-80 hover:opacity-100" href="#">Audio Equipment</a></li>
+<li class=""><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors opacity-80 hover:opacity-100" href="#">Electrical Wiring</a></li>
+<li class=""><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors opacity-80 hover:opacity-100" href="#">Lighting Solutions</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-4 uppercase tracking-wider">Support</h4>
+<ul class="space-y-2"><li class=""><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors opacity-80 hover:opacity-100" href="{{DATA:SCREEN:SCREEN_5}}">Contact Support</a></li><li class=""><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors opacity-80 hover:opacity-100" href="https://wa.me/919304553078">WhatsApp Inquiry</a></li><li class=""><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a></li></ul>
+</div>
+</div>
+<div class="px-margin-desktop py-6 border-t border-white/5 text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 Kali Electronic Engineering. All rights reserved. Owner: Jitendra Prasad.</p>
+</div>
+</footer>
+<script>
+        // Simple search interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.glass-card:not(.newsletter-cta)');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const desc = card.querySelector('p').textContent.toLowerCase();
+                if(title.includes(query) || desc.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Category filter interaction
+        const filterBtns = document.querySelectorAll('.flex.flex-wrap.gap-stack-sm button');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('bg-tertiary', 'text-on-tertiary'));
+                filterBtns.forEach(b => b.classList.add('bg-surface-container-high', 'text-on-surface-variant'));
+                
+                btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+                btn.classList.add('bg-tertiary', 'text-on-tertiary');
+                
+                const category = btn.textContent.trim().toLowerCase();
+                const cards = document.querySelectorAll('.glass-card:not(.newsletter-cta)');
+                
+                cards.forEach(card => {
+                    const badge = card.querySelector('.absolute.top-4.left-4')?.textContent.trim().toLowerCase();
+                    if(category === 'all' || badge === category) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+
+
+</body></html>
